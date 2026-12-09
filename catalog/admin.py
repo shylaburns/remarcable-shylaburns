@@ -16,7 +16,6 @@ class CategoryAdmin(admin.ModelAdmin):
 class TagAdmin(admin.ModelAdmin):
     list_display = ('name', 'colour')  # Display the name and colour fields in the admin list view
     search_fields = ('name',)  # Enable search by name
-    list_filter = ('colour',)  # Enable filtering by colour
     actions = None  # Disable bulk actions for tags
 
 
