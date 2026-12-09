@@ -21,7 +21,20 @@ class Category(models.Model):
 
 
 class Tag(models.Model):
+    class Colour(models.TextChoices): #TextChoices defines a tuple of choices for the colour field, with a human-readable name and a machine-readable value
+        RED = "red", "Red"
+        ORANGE = "orange", "Orange"
+        YELLOW = "yellow", "Yellow"
+        GREEN = "green", "Green"
+        TEAL = "teal", "Teal"
+        BLUE = "blue", "Blue"
+        PURPLE = "purple", "Purple"
+        PINK = "pink", "Pink"
+        GREY = "grey", "Grey"
+        BROWN = "brown", "Brown"
+
     name = models.CharField(max_length=100, unique=True)
+    colour = models.CharField(max_length=10, choices=Colour.choices, default=Colour.GREY)
 
     def __str__(self):
         return self.name
