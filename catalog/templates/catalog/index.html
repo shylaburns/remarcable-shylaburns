@@ -189,12 +189,18 @@
     </form>
     {% if latest_products|length == 0 %}
     <div class="no-results-container">
-        <h1>No products found.</h1>
+        <h1>Uh Oh! No products found.</h1>
         <p>Try adjusting your search or filter criteria.</p>
         <div>
             <div class="info-line"><h2>Description:</h2>"{{ search_query|default:"No search applied" }}"</div>
             <div class="info-line"><h2>Categories:</h2>{{ selected_categories|join:", "|default:"All categories" }}</div>
-            <div class="info-line"><h2>Tags:</h2>{{ selected_tags|join:", "|default:"All tags" }}</div>
+            <div class="info-line"><h2>Tags:</h2> 
+                {% for tag in selected_tags %}
+                    <span class="tags" style="background-color: {{ tag.colour }};">{{ tag.name }}</span>
+                {% empty %}
+                    All tags
+                {% endfor %}
+            </div>
         </div>
     </div>
     {% else %}

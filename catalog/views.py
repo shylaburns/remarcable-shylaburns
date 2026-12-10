@@ -22,7 +22,7 @@ def index(request):
     tag_filter = [int(x) for x in tag_filter]
 
     selected_categories = [Category.objects.get(id=int(cat_id)).name for cat_id in category_filter]
-    selected_tags = [Tag.objects.get(id=int(tag_id)).name for tag_id in tag_filter]
+    selected_tags = [Tag.objects.get(id=int(tag_id)) for tag_id in tag_filter]
 
     context = {
         "latest_products": latest_products,
