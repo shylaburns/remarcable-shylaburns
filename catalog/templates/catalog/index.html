@@ -105,18 +105,17 @@
 </head>
 <body>
     <h1>Product Catalog</h1>
-    
+    <form method="get" action="">
     <div class="search-filter-container">
-        <input type="text" placeholder="Search product descriptions..." class="search-bar">
-        <div class="filter-button" onclick="document.getElementById('filter-box').classList.toggle('open');">
+        <input type="text" placeholder="Search product descriptions..." class="search-bar" name="search" value="{{ request.GET.search }}">
+        <div class="filter-button" type= "button" onclick="document.getElementById('filter-box').classList.toggle('open');">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
             </svg>
             Filters
         </div>
         <div id="filter-box" class="filter-box">
-            <div class="filter-select">
-                <form>
+            <div class="filter-select">  
                 <fieldset class="filter-select">
                     <legend>Categories</legend>
                     
@@ -141,10 +140,10 @@
                     <button class="reset-button" type="reset">Reset Filters</button>
                     <button class="filter-button" type="submit">Apply Filters</button>
                 </div>
-                </form>
             </div>
         </div>
     </div>
+    </form>
     
     <div class="product-count"> Showing {{ latest_products|length }} products </div>
     
