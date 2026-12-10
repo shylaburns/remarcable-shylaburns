@@ -144,9 +144,10 @@
         </div>
     </div>
     </form>
-    
+    {% if latest_products|length == 0 %}
+        <div class="product-count"> No products found. </div>
+    {% else %}
     <div class="product-count"> Showing {{ latest_products|length }} products </div>
-    
     <table class="product-table">
         <tr>
             <th>Product Name</th>
@@ -170,5 +171,7 @@
             </td>
         </tr>
         {% endfor %}
+    </table>
+    {% endif %}
 </body>
 </html>
