@@ -4,8 +4,6 @@ from .models import Product, Category, Tag
 
 
 def index(request):
-    print("Request method:", request.method)
-    print("Request GET parameters:", request.GET)
     search_query = request.GET.get('search', '')
     if search_query:
         latest_products = Product.objects.filter(description__icontains=search_query)
