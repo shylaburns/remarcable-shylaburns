@@ -116,7 +116,6 @@
         </div>
         <div id="filter-box" class="filter-box">
             <div class="filter-select">
-               
                 <form>
                 <fieldset class="filter-select">
                     <legend>Categories</legend>
@@ -133,7 +132,7 @@
                     
                     {% for tag in tags %}
                     <label class="option">
-                    <input type="checkbox" name="tags" value="{{tag.id}}"> {{tag.name}}
+                    <input type="checkbox" name="tags" value="{{tag.id}}"><div class="tags" style="background-color: {{ tag.colour }};">{{tag.name}}</div> 
                     </label>
                     {% endfor %}
                     
@@ -142,8 +141,6 @@
                     <button class="reset-button" type="reset">Reset Filters</button>
                     <button class="filter-button" type="submit">Apply Filters</button>
                 </div>
-                
-                
                 </form>
             </div>
         </div>
