@@ -18,12 +18,20 @@ def index(request):
 
     categories = Category.objects.all()
     tags = Tag.objects.all()
+    category_filter = [int(x) for x in category_filter]
+    tag_filter = [int(x) for x in tag_filter]
+
+    selected_categories = [Category.objects.get(id=int(cat_id)).name for cat_id in category_filter]
+    selected_tags = [Tag.objects.get(id=int(tag_id)).name for tag_id in tag_filter]
+
     context = {
         "latest_products": latest_products,
         "categories": categories,
         "tags": tags,
         "search_query": search_query,
-        "category_filter": [int(x) for x in category_filter],
-        "tag_filter": [int(x) for x in tag_filter],
+        "category_filter": category_filter,
+        "tag_filter": tag_filter,
+        "selected_categories": selected_categories,
+        "selected_tags": selected_tags,
     }
     return render(request, "catalog/index.html", context)

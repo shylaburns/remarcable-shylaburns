@@ -69,6 +69,35 @@
         text-decoration: underline;
         color: black;
     }
+    .no-results-container{
+        margin: 20px;
+        padding: 20px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 10px;
+        text-align: center;
+        width: 70%;
+        justify-self: center;
+    }
+    .no-results-container h1{
+        font-size: 1.2em;
+        font-weight: bold;
+    }
+    .no-results-container p{
+        font-size: 1em;
+        color: #555;
+        margin-bottom: 10px;
+    }
+    .no-results-container h2{
+        font-weight: bold;
+        font-size: 1em;
+    }
+    .info-line{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+    }
 
     .product-count {
         margin: 10px;
@@ -159,7 +188,15 @@
     </div>
     </form>
     {% if latest_products|length == 0 %}
-        <div class="product-count"> No products found. </div>
+    <div class="no-results-container">
+        <h1>No products found.</h1>
+        <p>Try adjusting your search or filter criteria.</p>
+        <div>
+            <div class="info-line"><h2>Description:</h2>"{{ search_query|default:"No search applied" }}"</div>
+            <div class="info-line"><h2>Categories:</h2>{{ selected_categories|join:", "|default:"All categories" }}</div>
+            <div class="info-line"><h2>Tags:</h2>{{ selected_tags|join:", "|default:"All tags" }}</div>
+        </div>
+    </div>
     {% else %}
     <div class="product-count"> Showing {{ latest_products|length }} products </div>
     <table class="product-table">
