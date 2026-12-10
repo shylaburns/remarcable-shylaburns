@@ -35,12 +35,16 @@
     <table class="product-table">
         <tr>
             <th>Product Name</th>
+            <th>Price</th>
+            <th>Description</th>
             <th>Category</th>
             <th>Tags</th>
         </tr>
         {% for product in latest_products %}
         <tr>
             <td>{{ product.name }}</td>
+            <td>${{ product.price }}</td>
+            <td>{{ product.description }}</td>
             <td>{{ product.category.name }}</td>
             <td>
                 <div class="tags-container">
