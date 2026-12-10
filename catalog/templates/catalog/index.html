@@ -102,6 +102,20 @@
     }
 
 </style>
+<script>
+    function resetFilters(form) {
+        
+        // Uncheck all category radio buttons
+        const categoryRadios = document.querySelectorAll('input[name="categories"]');
+        categoryRadios.forEach(radio => radio.checked = false);
+        
+        // Uncheck all tag checkboxes
+        const tagCheckboxes = document.querySelectorAll('input[name="tags"]');
+        tagCheckboxes.forEach(checkbox => checkbox.checked = false);
+
+        form.submit();
+    }
+</script>
 </head>
 <body>
     <h1>Product Catalog</h1>
@@ -137,7 +151,7 @@
                     
                 </fieldset>
                 <div class="filter-button-container">
-                    <button class="reset-button" type="reset">Reset Filters</button>
+                    <button class="reset-button" type="reset" onclick="resetFilters(this.form)">Reset Filters</button>
                     <button class="filter-button" type="submit">Apply Filters</button>
                 </div>
             </div>
