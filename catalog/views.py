@@ -1,30 +1,41 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from .forms import FilterForm
 from .models import Product, Category, Tag
 
 
 def index(request):
-    search_query = request.GET.get('search', '')
+    form = FilterForm(request.GET)
+
+    categories = Category.objects.all()
+    tags = Tag.objects.all()
+
+    if not form.is_valid():
+        print("FORM ERRORS:", form.errors)
+        return render(request, "catalog/index.html", {"form": form, "categories": categories, "tags": tags,})
+
+    print("FORM:", form.cleaned_data)
+    for key, value in form.cleaned_data.items():
+        print(key, value, type(value))
+
+    search_query = form.cleaned_data['search']
+    selected_categories = form.cleaned_data['categories']
+    selected_tags = form.cleaned_data['tags']
     if search_query:
         latest_products = Product.objects.filter(description__icontains=search_query)
     else:
         latest_products = Product.objects.all()
-    category_filter = request.GET.getlist('categories')
-    if category_filter:
-        latest_products = latest_products.filter(category__id__in=category_filter)
-    tag_filter = request.GET.getlist('tags')
-    if tag_filter:
-        latest_products = latest_products.filter(tags__id__in=tag_filter).distinct()
 
-    categories = Category.objects.all()
-    tags = Tag.objects.all()
-    category_filter = [int(x) for x in category_filter]
-    tag_filter = [int(x) for x in tag_filter]
+    if selected_categories:
+        latest_products = latest_products.filter(category__in=selected_categories)
 
-    selected_categories = [Category.objects.get(id=int(cat_id)).name for cat_id in category_filter]
-    selected_tags = [Tag.objects.get(id=int(tag_id)) for tag_id in tag_filter]
+    if selected_tags:
+        latest_products = latest_products.filter(tags__in=selected_tags).distinct()
+
+    category_filter = [category.id for category in selected_categories]
+    tag_filter = [tag.id for tag in selected_tags]
 
     context = {
+        "form": form,
         "latest_products": latest_products,
         "categories": categories,
         "tags": tags,

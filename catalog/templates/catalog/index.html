@@ -79,6 +79,10 @@
         width: 70%;
         justify-self: center;
     }
+    .no-results-container.errors{
+        border-color: red;
+        color:red;
+    }
     .no-results-container h1{
         font-size: 1.2em;
         font-weight: bold;
@@ -187,7 +191,16 @@
         </div>
     </div>
     </form>
-    {% if latest_products|length == 0 %}
+    {% if form.errors %}
+    <div class="no-results-container errors">
+        <h2>Form Errors:</h2>
+        <ul>
+            {% for field, errors in form.errors.items %}
+                <strong>{{ field }}:</strong> {{ errors|join:", " }}
+            {% endfor %}
+        </ul>
+    </div>
+    {% elif latest_products|length == 0 %}
     <div class="no-results-container">
         <h1>Uh Oh! No products found.</h1>
         <p>Try adjusting your search or filter criteria.</p>
