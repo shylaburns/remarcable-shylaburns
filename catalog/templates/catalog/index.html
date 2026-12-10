@@ -2,18 +2,90 @@
 <html lang="en">
 <head>
 <style>
+    body {
+        margin: 20px;
+        background-color: lightgray;
+    }
+    .search-filter-container {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .search-bar {
+        flex: 1; 
+        padding: 10px; 
+        border-radius: 999px; 
+        border: 1px solid #000;
+    }
+    .filter-button {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-radius: 999px; 
+        border: none;
+        background-color: #3184c3a9; 
+        color: white;
+        cursor: pointer;
+    }
+    #filter-box {
+        display: none;
+        flex-basis: 100%; /* Make the filter box take full width */
+        padding-top: 10px;
+    }
+
+    #filter-box.open {
+        display: block;
+    }
+
+    .filter-box{
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 10px;
+    }
+    .filter-select {
+        border: none;
+    }
+
+    legend{
+        text-decoration: underline;
+        font-weight: bold;
+    }
+    .filter-button-container{
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        justify-content: flex-end;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+    .reset-button{
+        border: none;
+        background: none;
+        text-decoration: underline;
+        color: black;
+    }
+
+    .product-count {
+        margin: 10px;
+        font-weight: bold;
+    }
     .product-table {
         width: 100%;
         border-collapse: collapse;
         border: 1px solid #000;
-        margin-top: 50px;
+        background-color: #fff;
     }
     .product-table th, .product-table td {
         border: 1px solid #000;
         padding: 8px;
     }
     .product-table th {
-        background-color: #3184c3;  
+        background-color: #3184c3a9;
     }
     .tags-container {
         display: flex;
@@ -32,6 +104,53 @@
 </style>
 </head>
 <body>
+    <h1>Product Catalog</h1>
+    
+    <div class="search-filter-container">
+        <input type="text" placeholder="Search product descriptions..." class="search-bar">
+        <div class="filter-button" onclick="document.getElementById('filter-box').classList.toggle('open');">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+            </svg>
+            Filters
+        </div>
+        <div id="filter-box" class="filter-box">
+            <div class="filter-select">
+               
+                <form>
+                <fieldset class="filter-select">
+                    <legend>Categories</legend>
+                    
+                    {% for category in categories %}
+                    <label class="option">
+                    <input type="radio" name="categories" value="{{category.id}}"> {{category.name}}
+                    </label>
+                    {% endfor %}
+                    
+                </fieldset>
+                <fieldset class="filter-select">
+                    <legend>Tags</legend>
+                    
+                    {% for tag in tags %}
+                    <label class="option">
+                    <input type="checkbox" name="tags" value="{{tag.id}}"> {{tag.name}}
+                    </label>
+                    {% endfor %}
+                    
+                </fieldset>
+                <div class="filter-button-container">
+                    <button class="reset-button" type="reset">Reset Filters</button>
+                    <button class="filter-button" type="submit">Apply Filters</button>
+                </div>
+                
+                
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="product-count"> Showing {{ latest_products|length }} products </div>
+    
     <table class="product-table">
         <tr>
             <th>Product Name</th>
