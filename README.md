@@ -1,12 +1,11 @@
 # remarcable-shylaburns
 Django Take-Home Coding Assignment.
 
-Setup Instructions:
-
 Prereqs:
 - Python 3
 - pip
 
+Setup Instructions:
 - Clone repository
 - 'cd remarcable-shylaburns'
 - Create and activate a python virtual environment
