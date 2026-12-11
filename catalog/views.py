@@ -15,8 +15,10 @@ def index(request):
     search_query = form.cleaned_data['search']
     selected_categories = form.cleaned_data['categories']
     selected_tags = form.cleaned_data['tags']
+    # select_related (FK) and prefetch_related (many-to-many) are used to avoid repeated db queries
     latest_products = Product.objects.select_related('category').prefetch_related('tags')
     if search_query:
+        # icontains is used for case-insensitive search
         latest_products = latest_products.filter(description__icontains=search_query)
 
     if selected_categories:
