@@ -4,10 +4,14 @@ from .models import Product, Category, Tag
 # Register your models here.
 class ProductAdmin(admin.ModelAdmin):
 
+    # Reference: https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_display
     @admin.display(description='Price (CAD)', ordering='price')
     def formatted_price(self, obj):
-        return f"${obj.price:,.2f}" # Format the price as a string with two decimal places and a dollar sign
+        # CHATGPT: logic for formatting the price as a string with two decimal places and a dollar sign (:,.2f)
+        return f"${obj.price:,.2f}"
 
+    # Reference: https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#inlinemodeladmin-options
+    # Details all options for customizing the admin interface for the Product model
     list_display = ('name', 'formatted_price', 'category')  # Display these fields in the admin list view
     search_fields = ('name', 'description')  # Enable search by name and description
     list_filter = ('category', 'tags')  # Enable filtering by category and tags
