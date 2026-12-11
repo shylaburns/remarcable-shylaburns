@@ -13,6 +13,8 @@ class Product(models.Model):
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
+    # Override default name for plural of category
+    # Reference: https://docs.djangoproject.com/en/4.2/ref/models/options/#verbose-name-plural
     class Meta:
         verbose_name_plural = "categories"
 
