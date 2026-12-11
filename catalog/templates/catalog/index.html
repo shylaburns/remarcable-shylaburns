@@ -29,6 +29,7 @@
         color: white;
         cursor: pointer;
     }
+    /* Hides filter panel by default*/
     #filter-box {
         display: none;
         /* CHATGPT: Suggested using flex-basis to resolve a layout issue within my existing Flexbox implementation. */
@@ -127,7 +128,7 @@
         gap: 5px;
     }
     .tags {
-        display: inline-block;
+        display: inline-block; /* Allows tags to be inline and support the box styling */
         color: white;
         padding: 5px 10px;
         border-radius: 999px;
@@ -147,12 +148,14 @@
         const tagCheckboxes = document.querySelectorAll('input[name="tags"]');
         tagCheckboxes.forEach(checkbox => checkbox.checked = false);
 
+        // This method preserves the search query, but resets the filters
         form.submit();
     }
 </script>
 </head>
 <body>
     <h1>Product Catalog</h1>
+    <!-- uses URL query parameters with the GET method form and keeps request to the same page/endpoint.-->
     <form method="get" action="">
     <div class="search-filter-container">
         <input type="text" placeholder="Search product descriptions..." class="search-bar" name="search" value="{{ search_query }}">
@@ -166,7 +169,7 @@
             <div class="filter-select">  
                 <fieldset class="filter-select">
                     <legend>Categories</legend>
-                    
+                    <!-- Dynamically generate category options and pre-selects the selected category if there is one-->
                     {% for category in categories %}
                     <label class="option">
                         <input type="radio" name="categories" value="{{category.id}}" {% if category.id == category_filter %}checked{% endif %}> {{category.name}}
@@ -176,7 +179,7 @@
                 </fieldset>
                 <fieldset class="filter-select">
                     <legend>Tags</legend>
-                    
+                    <!-- Dynamically generate tag options and pre-selects the selected tags if there are any-->
                     {% for tag in tags %}
                     <label class="option">
                     <input type="checkbox" name="tags" value="{{tag.id}}" {% if tag.id in tag_filter %}checked{% endif %}><div class="tags" style="background-color: {{ tag.colour }};">{{tag.name}}</div> 
@@ -192,6 +195,7 @@
         </div>
     </div>
     </form>
+    <!-- Display form validation errors -->
     {% if form.errors %}
     <div class="no-results-container errors">
         <h2>Form Errors:</h2>
@@ -202,6 +206,7 @@
             {% endfor %}
         </ul>
     </div>
+    <!-- Display no results message when valid request returns no matching products -->
     {% elif latest_products|length == 0 %}
     <div class="no-results-container">
         <h1>Uh Oh! No products found.</h1>
@@ -218,6 +223,7 @@
             </div>
         </div>
     </div>
+    <!-- Display product results -->
     {% else %}
     <div class="product-count"> Showing {{ latest_products|length }} products </div>
     <table class="product-table">
