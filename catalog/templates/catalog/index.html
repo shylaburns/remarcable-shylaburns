@@ -31,6 +31,7 @@
     }
     #filter-box {
         display: none;
+        /* CHATGPT: Suggested using flex-basis to resolve a layout issue within my existing Flexbox implementation. */
         flex-basis: 100%; /* Make the filter box take full width */
         padding-top: 10px;
     }
@@ -196,6 +197,7 @@
         <h2>Form Errors:</h2>
         <ul>
             {% for field, errors in form.errors.items %}
+                <!-- CHATGPT: Helped with Djangos template filters like join and default  -->
                 <strong>{{ field }}:</strong> {{ errors|join:", " }}
             {% endfor %}
         </ul>
@@ -233,6 +235,8 @@
             <td>{{ product.description }}</td>
             <td>{{ product.category.name }}</td>
             <td>
+            <!-- ChatGPT: Structured the tag container and displaying multiple tags per product using inline-block CSS property value for styling. 
+                        I expanded this implementation incorporating database-driven tag colours and tag styling. -->
                 <div class="tags-container">
                     {% for tag in product.tags.all %}
                         <span class="tags" style="background-color: {{ tag.colour }};">{{ tag.name }}</span>
