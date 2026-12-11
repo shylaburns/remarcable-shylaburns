@@ -6,7 +6,7 @@ class FilterForm(forms.Form):
         required=False, 
         max_length=100
     )
-    categories = forms.ModelMultipleChoiceField( #allows multiple db records to be selected from the Category model
+    categories = forms.ModelChoiceField( #allows 1 db record to be selected from the Category model
         queryset=Category.objects.all(),
         required=False
     )

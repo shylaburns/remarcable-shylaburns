@@ -59,7 +59,7 @@ class ProductTagRelationshipTest(TestCase):
         )
 
         cls.product = Product.objects.create(
-            name='`LED bulb`',
+            name='LED bulb',
             description='A high-end LED bulb with a great light output.',
             price=34.99,
             category=cls.category

@@ -168,7 +168,7 @@
                     
                     {% for category in categories %}
                     <label class="option">
-                        <input type="radio" name="categories" value="{{category.id}}" {% if category.id in category_filter %}checked{% endif %}> {{category.name}}
+                        <input type="radio" name="categories" value="{{category.id}}" {% if category.id == category_filter %}checked{% endif %}> {{category.name}}
                     </label>
                     {% endfor %}
                     
@@ -206,7 +206,7 @@
         <p>Try adjusting your search or filter criteria.</p>
         <div>
             <div class="info-line"><h2>Description:</h2>"{{ search_query|default:"No search applied" }}"</div>
-            <div class="info-line"><h2>Categories:</h2>{{ selected_categories|join:", "|default:"All categories" }}</div>
+            <div class="info-line"><h2>Categories:</h2>{{ selected_category.name|default:"All categories" }}</div>
             <div class="info-line"><h2>Tags:</h2> 
                 {% for tag in selected_tags %}
                     <span class="tags" style="background-color: {{ tag.colour }};">{{ tag.name }}</span>

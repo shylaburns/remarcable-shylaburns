@@ -15,7 +15,7 @@ class FilterFormTests(TestCase):
     def test_invalid_category_id(self):
         form_data = {
             'search': 'test',
-            'categories': ['a'],
+            'categories': 'a',
             'tags': []
         }
         form = FilterForm(data=form_data)
@@ -25,7 +25,7 @@ class FilterFormTests(TestCase):
     def test_invalid_tag_id(self):
         form_data = {
             'search': 'test',
-            'categories': [],
+            'categories': None,
             'tags': ['aa']
         }
         form = FilterForm(data=form_data)
@@ -35,7 +35,7 @@ class FilterFormTests(TestCase):
     def test_nonexistent_category_id(self):
         form_data = {
             'search': 'test',
-            'categories': ["9999999"],
+            'categories': 9999999,
             'tags': []
         }
         form = FilterForm(data=form_data)
@@ -45,7 +45,7 @@ class FilterFormTests(TestCase):
     def test_nonexistent_tag_id(self):
         form_data = {
             'search': 'test',
-            'categories': [],
+            'categories': None,
             'tags': ["9999999"]
         }
         form = FilterForm(data=form_data)
@@ -55,7 +55,7 @@ class FilterFormTests(TestCase):
     def test_mixed_tag_ids(self):
         form_data = {
             'search': 'test',
-            'categories': [],
+            'categories': None,
             'tags': ["1", "aa"]
         }
         form = FilterForm(data=form_data)
@@ -65,7 +65,7 @@ class FilterFormTests(TestCase):
     def test_valid_form(self):
         form_data = {
             'search': 'test',
-            'categories': ["1"],
+            'categories': 1,
             'tags': ["1"]
         }
         form = FilterForm(data=form_data)
