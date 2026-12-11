@@ -4,17 +4,21 @@ from .models import Product, Category, Tag
 
 
 def index(request):
+    # server-side validation of form data (forms.py)
     form = FilterForm(request.GET)
 
+    # Gets all categories and tags to display in the filter form
     categories = Category.objects.all()
     tags = Tag.objects.all()
 
     if not form.is_valid():
         return render(request, "catalog/index.html", {"form": form, "categories": categories, "tags": tags,})
 
+    # Get cleaned data (validated and converted into Python types) from the form after validation
     search_query = form.cleaned_data['search']
     selected_category = form.cleaned_data['categories']
     selected_tags = form.cleaned_data['tags']
+
     # select_related (FK) and prefetch_related (many-to-many) are used to avoid repeated db queries
     latest_products = Product.objects.select_related('category').prefetch_related('tags')
     if search_query:
@@ -25,8 +29,11 @@ def index(request):
         latest_products = latest_products.filter(category=selected_category)
 
     if selected_tags:
+        # __in is used to filter products that have any of the selected tags (SQL OR condition)
+        # distinct() is used to avoid duplicate products in the result set
         latest_products = latest_products.filter(tags__in=selected_tags).distinct()
 
+    # Created for pre-selecting category and tags in form on reload
     category_filter = selected_category.id if selected_category else None
     tag_filter = [tag.id for tag in selected_tags]
 
