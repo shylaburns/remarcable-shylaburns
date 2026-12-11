@@ -10,20 +10,14 @@ def index(request):
     tags = Tag.objects.all()
 
     if not form.is_valid():
-        print("FORM ERRORS:", form.errors)
         return render(request, "catalog/index.html", {"form": form, "categories": categories, "tags": tags,})
-
-    print("FORM:", form.cleaned_data)
-    for key, value in form.cleaned_data.items():
-        print(key, value, type(value))
 
     search_query = form.cleaned_data['search']
     selected_categories = form.cleaned_data['categories']
     selected_tags = form.cleaned_data['tags']
+    latest_products = Product.objects.select_related('category').prefetch_related('tags')
     if search_query:
-        latest_products = Product.objects.filter(description__icontains=search_query)
-    else:
-        latest_products = Product.objects.all()
+        latest_products = latest_products.filter(description__icontains=search_query)
 
     if selected_categories:
         latest_products = latest_products.filter(category__in=selected_categories)
